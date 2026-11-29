@@ -1,9 +1,16 @@
 "use client";
 
 import { ArrowUp } from "lucide-react";
+import { useEffect, useState } from "react";
 import { NAV_LINKS, SITE } from "@/data/navigation";
 
 export default function Footer() {
+  const [year, setYear] = useState<number | null>(null);
+
+  useEffect(() => {
+    setYear(new Date().getFullYear());
+  }, []);
+
   return (
     <footer className="relative border-t border-border">
       <div className="mx-auto flex max-w-6xl flex-col gap-8 px-6 py-10 md:flex-row md:items-center md:justify-between">
@@ -44,7 +51,7 @@ export default function Footer() {
 
       <div className="border-t border-border">
         <p className="mx-auto max-w-6xl px-6 py-5 font-mono text-[11px] tracking-wider text-muted">
-          © {new Date().getFullYear()} {SITE.name}. All rights reserved.
+          © {year} {SITE.name}. All rights reserved.
         </p>
       </div>
     </footer>
