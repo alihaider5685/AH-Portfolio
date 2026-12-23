@@ -1,30 +1,30 @@
 "use client";
 
 import { ArrowUp } from "lucide-react";
-import { useEffect, useState } from "react";
 import { NAV_LINKS, SITE } from "@/data/navigation";
+import Logo from "@/components/ui/Logo";
+import CurrentYear from "@/components/ui/CurrentYear";
 
 export default function Footer() {
-  const [year, setYear] = useState<number | null>(null);
-
-  useEffect(() => {
-    setYear(new Date().getFullYear());
-  }, []);
-
   return (
     <footer className="relative border-t border-border">
       <div className="mx-auto flex max-w-6xl flex-col gap-8 px-6 py-10 md:flex-row md:items-center md:justify-between">
-        <div className="flex items-center gap-3">
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-linear-to-br from-accent to-accent-2 font-display text-sm font-bold text-background">
-            {SITE.initials}
-          </span>
+        <a
+          href="#home"
+          aria-label={`${SITE.name} - back to top`}
+          className="group flex items-center gap-3"
+        >
+          <Logo
+            size={40}
+            className="transition-all duration-500 group-hover:scale-110 group-hover:drop-shadow-[0_0_12px_rgba(45,212,191,0.6)]"
+          />
           <div>
             <p className="font-display text-base font-semibold">{SITE.name}</p>
             <p className="font-mono text-[11px] uppercase tracking-wider text-muted">
               {SITE.role}
             </p>
           </div>
-        </div>
+        </a>
 
         <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2">
           {NAV_LINKS.map((link) => (
@@ -51,7 +51,7 @@ export default function Footer() {
 
       <div className="border-t border-border">
         <p className="mx-auto max-w-6xl px-6 py-5 font-mono text-[11px] tracking-wider text-muted">
-          © {year} {SITE.name}. All rights reserved.
+          © <CurrentYear /> {SITE.name}. All rights reserved.
         </p>
       </div>
     </footer>

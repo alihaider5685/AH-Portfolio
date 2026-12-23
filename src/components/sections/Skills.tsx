@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import {
   MARQUEE_ROW_1,
   MARQUEE_ROW_2,
-  SKILLS,
+  SKILL_GROUPS,
   SKILLS_SECTION,
 } from "@/data/skills";
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -22,41 +22,47 @@ export default function Skills() {
           title={SKILLS_SECTION.title}
         />
 
-        <div className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {SKILLS.map((skill, i) => {
-            const Icon = skill.icon;
-            return (
-              <motion.div
-                key={skill.title}
-                data-cursor="EXPLORE"
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{
-                  duration: 0.8,
-                  delay: (i % 3) * 0.1,
-                  ease: EASE,
-                }}
-              >
-                <SpotlightCard className="p-7">
-                  <div className="mb-6 flex items-center justify-between">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-accent/10 text-accent transition-colors duration-300 group-hover:bg-accent group-hover:text-background">
-                      <Icon size={20} />
-                    </div>
-                    <span className="font-mono text-xs text-muted">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                  </div>
-                  <h3 className="font-display text-xl font-semibold tracking-tight">
-                    {skill.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted">
-                    {skill.text}
-                  </p>
-                </SpotlightCard>
-              </motion.div>
-            );
-          })}
+        <div className="mt-16 grid gap-5 lg:grid-cols-3">
+          {SKILL_GROUPS.map((group, i) => (
+            <motion.div
+              key={group.title}
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.8, delay: i * 0.12, ease: EASE }}
+            >
+              <SpotlightCard className="p-7">
+                <span className="font-mono text-xs tracking-[0.25em] text-accent">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="mt-3 font-display text-2xl font-semibold tracking-tight">
+                  {group.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted">
+                  {group.text}
+                </p>
+
+                <ul className="mt-6 flex flex-col gap-2.5">
+                  {group.tools.map((tool) => {
+                    const Icon = tool.icon;
+                    return (
+                      <li
+                        key={tool.name}
+                        className="flex items-center gap-3 rounded-2xl border border-border bg-white/3 px-4 py-3 transition-colors duration-300 hover:border-accent/40 hover:bg-white/6"
+                      >
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent">
+                          <Icon size={18} />
+                        </span>
+                        <span className="font-display text-base font-medium">
+                          {tool.name}
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </SpotlightCard>
+            </motion.div>
+          ))}
         </div>
       </div>
 

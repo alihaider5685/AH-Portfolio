@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { SITE } from "@/data/navigation";
+import Logo from "@/components/ui/Logo";
 
 const EASE = [0.76, 0, 0.24, 1] as const;
 const KEY = "ah-intro-seen";
@@ -80,9 +80,21 @@ export default function Loader() {
               initial={{ opacity: 0, scale: 0.7 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-              className="flex h-24 w-24 items-center justify-center rounded-full bg-linear-to-br from-accent to-accent-2 font-display text-3xl font-bold text-background shadow-[0_0_80px_rgba(45,212,191,0.45)]"
+              className="relative flex items-center justify-center"
             >
-              {SITE.initials}
+              {/* Logo ke peeche glow */}
+              <span
+                aria-hidden="true"
+                className="absolute h-40 w-40 rounded-full"
+                style={{
+                  background:
+                    "radial-gradient(circle, rgba(45,212,191,0.35) 0%, transparent 70%)",
+                }}
+              />
+              <Logo
+                size={96}
+                className="relative drop-shadow-[0_0_30px_rgba(45,212,191,0.5)]"
+              />
             </motion.div>
 
             <div className="flex flex-col items-center gap-3">

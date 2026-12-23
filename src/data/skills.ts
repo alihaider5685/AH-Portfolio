@@ -1,85 +1,72 @@
 import {
+  Atom,
   Bot,
-  Boxes,
   Cloud,
   Code,
-  Globe,
-  LayoutDashboard,
-  PenTool,
-  Puzzle,
+  FileCode,
+  GitBranch,
+  Layers,
+  Orbit,
   Sparkles,
+  Terminal,
+  Wind,
   type LucideIcon,
 } from "lucide-react";
 
 export const SKILLS_SECTION = {
   label: "02 / SKILLS",
-  title: "What I bring to every project.",
+  title: "The tools I build with.",
 };
 
-export const SKILLS: {
+type Tool = { name: string; icon: LucideIcon };
+
+export const SKILL_GROUPS: {
   title: string;
   text: string;
-  icon: LucideIcon;
+  tools: Tool[];
 }[] = [
   {
-    title: "AI-Assisted Development",
-    text: "Using AI as a creative partner to build faster and explore more ideas.",
-    icon: Sparkles,
+    title: "Frontend",
+    text: "Modern tools that make your site fast, responsive and smooth to use.",
+    tools: [
+      { name: "React", icon: Atom },
+      { name: "Next.js", icon: Layers },
+      { name: "TypeScript", icon: FileCode },
+      { name: "Tailwind CSS", icon: Wind },
+      { name: "Framer Motion", icon: Orbit },
+    ],
   },
   {
-    title: "Website Development",
-    text: "Turning ideas into modern, responsive websites that work on every device.",
-    icon: Globe,
+    title: "Workflow & Deployment",
+    text: "Organised, tracked work that goes live on the web when it is ready.",
+    tools: [
+      { name: "VS Code", icon: Terminal },
+      { name: "Git", icon: GitBranch },
+      { name: "GitHub", icon: Code },
+      { name: "Vercel", icon: Cloud },
+    ],
   },
   {
-    title: "Frontend Development",
-    text: "Building clean, interactive interfaces that feel smooth to use.",
-    icon: Code,
-  },
-  {
-    title: "UI / UX",
-    text: "Designing layouts and flows that look good and are easy to understand.",
-    icon: PenTool,
-  },
-  {
-    title: "AI Tools",
-    text: "Creating tools that put AI to practical use for real tasks.",
-    icon: Bot,
-  },
-  {
-    title: "Web Apps",
-    text: "Building interactive applications, not just static pages.",
-    icon: LayoutDashboard,
-  },
-  {
-    title: "Problem Solving",
-    text: "Breaking down a challenge and finding a clear, workable solution.",
-    icon: Puzzle,
-  },
-  {
-    title: "Deployment",
-    text: "Taking a project from my computer to a live website people can visit.",
-    icon: Cloud,
-  },
-  {
-    title: "Digital Product Building",
-    text: "Shaping an idea into a complete product, from concept to launch.",
-    icon: Boxes,
+    title: "Faster Delivery with AI",
+    text: "AI helps me move quicker, so you get working results sooner.",
+    tools: [
+      { name: "AI-Assisted Development", icon: Sparkles },
+      { name: "Fast Prototyping", icon: Bot },
+    ],
   },
 ];
 
-// Marquee mein sirf upar wali skills ke naam chalte hain
 export const MARQUEE_ROW_1 = [
-  "AI-Assisted Development",
-  "Website Development",
-  "Frontend Development",
-  "UI / UX",
-  "AI Tools",
+  "React",
+  "Next.js",
+  "TypeScript",
+  "Tailwind CSS",
+  "Framer Motion",
 ];
 export const MARQUEE_ROW_2 = [
-  "Web Apps",
-  "Problem Solving",
-  "Deployment",
-  "Digital Product Building",
-  "Vibe Coding",
+  "VS Code",
+  "Git",
+  "GitHub",
+  "Vercel",
+  "AI-Assisted Development",
 ];
