@@ -11,6 +11,7 @@ import {
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { NAV_LINKS, SITE } from "@/data/navigation";
 import ScrambleText from "@/components/ui/ScrambleText";
+import Logo from "@/components/ui/Logo";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -91,12 +92,13 @@ export default function Navbar() {
           <a
             href="#home"
             onClick={() => setOpen(false)}
-            className="flex items-center gap-3"
+            className="group flex items-center gap-3"
             aria-label={`${SITE.name} - home`}
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-linear-to-br from-accent to-accent-2 font-display text-sm font-bold text-background">
-              {SITE.initials}
-            </span>
+            <Logo
+              size={40}
+              className="transition-all duration-500 group-hover:scale-110 group-hover:drop-shadow-[0_0_12px_rgba(45,212,191,0.6)]"
+            />
             <span className="font-display text-base font-semibold tracking-tight">
               {SITE.name}
             </span>
